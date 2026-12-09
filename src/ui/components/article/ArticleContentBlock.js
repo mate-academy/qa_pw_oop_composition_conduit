@@ -1,7 +1,7 @@
+import { BaseArticleContentBlock } from './BaseArticleContentBlock';
 import { expect } from '../../../common/helpers/pw';
-import { BasePage } from '../BasePage';
 
-export class ViewArticlePage extends BasePage {
+export class ArticleContentBlock extends BaseArticleContentBlock {
   articleId;
 
   constructor(page, userId = 0) {

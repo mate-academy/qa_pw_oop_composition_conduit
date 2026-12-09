@@ -1,6 +1,6 @@
 import { BaseComponent } from './BaseComponent';
 import { expect } from '../../common/helpers/pw';
-import { ArticleFeedItem } from './ArticleFeedItem';
+import { ArticleFeedItem } from './article/ArticleFeedItem';
 
 export class TagFeedTab extends BaseComponent {
   constructor(page, userId = 0) {

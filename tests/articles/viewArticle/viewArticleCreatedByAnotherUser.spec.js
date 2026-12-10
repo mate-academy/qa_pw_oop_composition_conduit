@@ -1,5 +1,4 @@
 import { test } from '../../_fixtures/fixtures';
-import { InternalViewArticlePage } from '../../../src/ui/pages/article/InternalViewArticlePage';
 import { createArticle } from '../../../src/ui/actions/articles/createArticle';
 import { signUpUser } from '../../../src/ui/actions/auth/signUpUser';
 
@@ -13,11 +12,9 @@ test.beforeEach(async ({ pages, users, articleWithoutTags }) => {
 
 test('View an article created by another user', async ({
   articleWithoutTags,
-  pages,
   users,
+  internalViewArticlePage,
 }) => {
-  const internalViewArticlePage = new InternalViewArticlePage(pages[1], 2);
-
   await internalViewArticlePage.open(articleWithoutTags.url);
 
   await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(

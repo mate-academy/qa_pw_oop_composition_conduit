@@ -1,5 +1,4 @@
 import { test } from '../../_fixtures/fixtures';
-import { InternalViewArticlePage } from '../../../src/ui/pages/article/InternalViewArticlePage';
 import { createArticle } from '../../../src/ui/actions/articles/createArticle';
 import { signUpUser } from '../../../src/ui/actions/auth/signUpUser';
 
@@ -8,20 +7,22 @@ test.beforeEach(async ({ page, user, articleWithoutTags }) => {
   await createArticle(page, articleWithoutTags);
 });
 
-test('View an article created by another user', async ({
+test('Logged in user view their own article in Global Feed', async ({
+  internalHomePage,
   articleWithoutTags,
-  page,
+  internalViewArticlePage,
   user,
 }) => {
-  const internalViewArticlePage = new InternalViewArticlePage(page);
-
-  await internalViewArticlePage.open(articleWithoutTags.url);
-
-  await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+  await internalHomePage.open();
+  await internalHomePage.globalFeed.open();
+  await internalHomePage.globalFeed.articleFeedItem.assertArticleIsVisible(
     articleWithoutTags.title,
   );
-  await internalViewArticlePage.articleContentBlock.assertArticleTextIsVisible(
-    articleWithoutTags.text,
+  await internalHomePage.globalFeed.articleFeedItem.clickArticleByName(
+    articleWithoutTags.title,
+  );
+  await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+    articleWithoutTags.title,
   );
   await internalViewArticlePage.articleContentBlock.assertArticleAuthorNameIsVisible(
     user.username,

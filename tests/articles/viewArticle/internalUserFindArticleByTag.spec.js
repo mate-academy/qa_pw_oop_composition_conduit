@@ -7,7 +7,7 @@ test.beforeEach(async ({ page, user, articleWithOneTag }) => {
   await createArticle(page, articleWithOneTag);
 });
 
-test('Logged in user find their own article by Tag from the Popular tags section and view in the Tag Feed', async ({
+test('Internal user find their own article by Tag from the Popular tags section and view in the Tag Feed', async ({
   internalHomePage,
   articleWithOneTag,
   internalViewArticlePage,
@@ -25,5 +25,11 @@ test('Logged in user find their own article by Tag from the Popular tags section
   );
   await internalHomePage.tagFeedTab.articleFeedItem.clickArticleByName(
     articleTitleName,
+  );
+  await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
+    articleTitleName,
+  );
+  await internalViewArticlePage.articleContentBlock.assertArticleAuthorNameIsVisible(
+    user.username,
   );
 });

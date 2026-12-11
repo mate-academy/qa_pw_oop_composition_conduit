@@ -17,7 +17,7 @@ test('View an article created by another user', async ({
 }) => {
   await internalViewArticlePage.open(articleWithoutTags.url);
 
-  await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+  await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
     articleWithoutTags.title,
   );
   await internalViewArticlePage.articleContentBlock.assertArticleTextIsVisible(

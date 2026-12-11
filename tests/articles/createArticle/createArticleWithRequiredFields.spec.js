@@ -22,7 +22,7 @@ test('Creat an article with required fields', async ({
   await createArticlePage.fillTextField(article.text);
   await createArticlePage.clickPublishArticleButton();
 
-  await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+  await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
     article.title,
   );
   await internalViewArticlePage.articleContentBlock.assertArticleTextIsVisible(

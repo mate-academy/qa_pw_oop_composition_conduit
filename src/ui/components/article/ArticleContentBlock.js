@@ -6,7 +6,7 @@ export class ArticleContentBlock extends BaseArticleContentBlock {
 
   constructor(page, userId = 0) {
     super(page, userId);
-    this.articleTitleHeader = page.getByRole('heading');
+    this.articleTitleHeader = page.getByRole('heading').first();
   }
 
   authorLinkInArticleHeader(username) {
@@ -17,8 +17,8 @@ export class ArticleContentBlock extends BaseArticleContentBlock {
     return this.page.getByRole('listitem').filter({ hasText: tagName });
   }
 
-  async assertArticleTitleIsVisible(title) {
-    await this.step(`Assert the article has correct title`, async () => {
+  async assertArticleTitleHasText(title) {
+    await this.step(`Assert the article has ${title} text`, async () => {
       await expect(this.articleTitleHeader).toContainText(title);
     });
   }

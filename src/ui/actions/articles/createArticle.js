@@ -11,7 +11,7 @@ export async function createArticle(page, article, userId = 0) {
 
       await createArticlePage.open();
       await createArticlePage.submitCreateArticleForm(article);
-      await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+      await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
         article.title,
       );
 

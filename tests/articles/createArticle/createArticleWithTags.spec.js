@@ -30,7 +30,7 @@ testParameters.forEach(({ tagsNumber, testNameEnding }) => {
       await createArticlePage.fillTagsField(article.tags);
       await createArticlePage.clickPublishArticleButton();
 
-      await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
+      await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
         article.title,
       );
       await internalViewArticlePage.articleContentBlock.assertArticleTextIsVisible(

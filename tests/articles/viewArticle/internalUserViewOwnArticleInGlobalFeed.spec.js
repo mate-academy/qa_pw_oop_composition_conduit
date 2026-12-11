@@ -7,22 +7,24 @@ test.beforeEach(async ({ page, user, articleWithoutTags }) => {
   await createArticle(page, articleWithoutTags);
 });
 
-test('Logged in user view their own article in Global Feed', async ({
+test('Internal user view their own article in Global Feed', async ({
   internalHomePage,
   articleWithoutTags,
   internalViewArticlePage,
   user,
 }) => {
+  const articleTitle = articleWithoutTags.title;
+
   await internalHomePage.open();
   await internalHomePage.globalFeed.open();
   await internalHomePage.globalFeed.articleFeedItem.assertArticleIsVisible(
-    articleWithoutTags.title,
+    articleTitle,
   );
   await internalHomePage.globalFeed.articleFeedItem.clickArticleByName(
-    articleWithoutTags.title,
+    articleTitle,
   );
-  await internalViewArticlePage.articleContentBlock.assertArticleTitleIsVisible(
-    articleWithoutTags.title,
+  await internalViewArticlePage.articleContentBlock.assertArticleTitleHasText(
+    articleTitle,
   );
   await internalViewArticlePage.articleContentBlock.assertArticleAuthorNameIsVisible(
     user.username,

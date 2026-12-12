@@ -38,6 +38,6 @@ test('External user can view the article created by other user in the Global Fee
     articleTitle,
   );
   await externalViewArticlePage.articleContentBlock.assertArticleAuthorNameIsVisible(
-    users[1].username,
+    users[0].username,
   );
 });

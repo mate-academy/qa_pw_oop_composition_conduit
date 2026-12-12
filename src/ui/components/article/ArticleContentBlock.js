@@ -2,8 +2,6 @@ import { BaseArticleContentBlock } from './BaseArticleContentBlock';
 import { expect } from '../../../common/helpers/pw';
 
 export class ArticleContentBlock extends BaseArticleContentBlock {
-  articleId;
-
   constructor(page, userId = 0) {
     super(page, userId);
     this.articleTitleHeader = page.getByRole('heading').first();

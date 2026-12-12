@@ -26,7 +26,7 @@ export class ArticleFeedItem extends BaseComponent {
   async assertArticleHasTag(articleName, tagName) {
     await this.step(`Assert that article has tag '${tagName}'`, async () => {
       await expect(
-        this._articlePreviewLocator(articleName).locator('.tag-list'),
+        this.articleLocatorByName(articleName).locator('.tag-list'),
       ).toContainText(tagName);
     });
   }

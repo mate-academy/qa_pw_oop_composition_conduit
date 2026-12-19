@@ -20,7 +20,7 @@ test('View an article created by another user', async ({
 
   await viewArticlePage.open(articleWithoutTags.url);
 
-  await viewArticlePage.assertArticleTitleIsVisible(articleWithoutTags.title);
-  await viewArticlePage.assertArticleTextIsVisible(articleWithoutTags.text);
-  await viewArticlePage.assertArticleAuthorNameIsVisible(users[0].username);
+  await viewArticlePage.articleContentExternal.assertArticleTitleIsVisible(articleWithoutTags.title);
+  await viewArticlePage.articleContentExternal.assertArticleTextIsVisible(articleWithoutTags.text);
+  await viewArticlePage.articleContentExternal.assertArticleAuthorNameIsVisible(users[0].username);
 });

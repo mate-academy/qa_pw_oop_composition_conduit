@@ -1,7 +1,8 @@
 import { test } from '../../_fixtures/fixtures';
-import { InternalViewArticlePage } from '../../../src/ui/pages/article/InternalViewArticlePage';
 import { createArticle } from '../../../src/ui/actions/articles/createArticle';
 import { signUpUser } from '../../../src/ui/actions/auth/signUpUser';
+import { ExternalHomePage } from '../../../src/ui/pages/home/ExternalHomePage';
+import { ExternalViewArticlePage } from '../../../src/ui/pages/article/ExternalViewArticlePage';
 
 test.use({ contextsNumber: 2, usersNumber: 2 });
 
@@ -15,14 +16,15 @@ test('View an article created by another user', async ({
   pages,
   users,
 }) => {
-  const internalViewArticlePage = new InternalViewArticlePage(pages[1], 2);
+  const externalHomePage = new ExternalHomePage(pages[1], 2);
+  const externalViewArticlePage = new ExternalViewArticlePage(pages[1], 2);
 
-  await internalViewArticlePage.open(articleWithoutTags.url);
+  await externalHomePage.open(articleWithoutTags.url);
 
-  await internalViewArticlePage.articleContentBlock
+  await externalViewArticlePage.articleContentBlock
       .assertArticleTitleIsVisible(articleWithoutTags.title);
-  await internalViewArticlePage.articleContentBlock
+  await externalViewArticlePage.articleContentBlock
       .assertArticleTextIsVisible(articleWithoutTags.text);
-  await internalViewArticlePage.articleContentBlock
+  await externalViewArticlePage.articleContentBlock
       .assertArticleAuthorNameIsVisible(users[0].username);
 });

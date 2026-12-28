@@ -1,0 +1,9 @@
+import { BasePage } from "../pages/BasePage";
+import { ArticleContentBlock } from "./ArticleContentBlock";  
+
+export class BaseViewArticlePage extends BasePage {
+  constructor(page, userId = 0) {
+    super(page, userId);
+    this.articleContentBlock = new ArticleContentBlock(page, userId);
+  }
+}

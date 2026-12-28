@@ -3,11 +3,18 @@ import { generateNewArticleData } from '../../src/common/testData/generateNewArt
 import { CreateArticlePage } from '../../src/ui/pages/article/CreateArticlePage';
 import { InternalViewArticlePage } from '../../src/ui/pages/article/InternalViewArticlePage';
 
+type ArticleData = {
+  title: string;
+  description: string;
+  text: string;
+  tags: string[];
+};
+
 export const test = base.extend<{
-  articleWithoutTags;
-  articleWithOneTag;
-  createArticlePage;
-  internalViewArticlePage;
+  articleWithoutTags: ArticleData;
+  articleWithOneTag: ArticleData;
+  createArticlePage: CreateArticlePage;
+  internalViewArticlePage: InternalViewArticlePage;
 }>({
   articleWithoutTags: async ({ logger }, use) => {
     const article = generateNewArticleData(logger);

@@ -30,11 +30,11 @@ testParameters.forEach(({ tagsNumber, testNameEnding }) => {
       await createArticlePage.fillTagsField(article.tags);
       await createArticlePage.clickPublishArticleButton();
 
-      await internalViewArticlePage.authorsArticleContentBlock
+      await internalViewArticlePage.articleContentBlock
       .assertArticleTitleIsVisible(article.title);
-      await internalViewArticlePage.authorsArticleContentBlock
+      await internalViewArticlePage.articleContentBlock
       .assertArticleTextIsVisible(article.text);
-      await internalViewArticlePage.authorsArticleContentBlock
+      await internalViewArticlePage.articleContentBlock
       .assertArticleTagsAreVisible(article.tags);
     });
   });

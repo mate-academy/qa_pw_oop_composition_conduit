@@ -22,8 +22,8 @@ test('Creat an article with required fields', async ({
   await createArticlePage.fillTextField(article.text);
   await createArticlePage.clickPublishArticleButton();
 
-  await internalViewArticlePage.authorsArticleContentBlock
+  await internalViewArticlePage.articleContentBlock
   .assertArticleTitleIsVisible(article.title);
-  await internalViewArticlePage.authorsArticleContentBlock
+  await internalViewArticlePage.articleContentBlock
   .assertArticleTextIsVisible(article.text);
 });

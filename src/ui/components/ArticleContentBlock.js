@@ -1,20 +1,10 @@
-import { expect } from '../../../common/helpers/pw';
-import { BasePage } from '../BasePage';
+import { BaseArticleContentBlock } from "./BaseArticleContentBlock";
+import { expect } from '../../common/helpers/pw';
 
-export class ViewArticlePage extends BasePage {
-  articleId;
-
+export class ArticleContentBlock extends BaseArticleContentBlock {
   constructor(page, userId = 0) {
     super(page, userId);
     this.articleTitleHeader = page.getByRole('heading');
-  }
-
-  authorLinkInArticleHeader(username) {
-    return this.page.getByRole('link', { username }).first();
-  }
-
-  tagListItem(tagName) {
-    return this.page.getByRole('listitem').filter({ hasText: tagName });
   }
 
   async assertArticleTitleIsVisible(title) {

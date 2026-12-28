@@ -1,13 +1,20 @@
 import { test as base } from '@playwright/test';
 import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 import { CreateArticlePage } from '../../src/ui/pages/article/CreateArticlePage';
-import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
+import { InternalViewArticlePage } from '../../src/ui/pages/article/InternalViewArticlePage';
+
+type ArticleData = {
+  title: string;
+  description: string;
+  text: string;
+  tags: string[];
+};
 
 export const test = base.extend<{
-  articleWithoutTags;
-  articleWithOneTag;
-  createArticlePage;
-  viewArticlePage;
+  articleWithoutTags: ArticleData;
+  articleWithOneTag: ArticleData;
+  createArticlePage: CreateArticlePage;
+  internalViewArticlePage: InternalViewArticlePage;
 }>({
   articleWithoutTags: async ({ logger }, use) => {
     const article = generateNewArticleData(logger);
@@ -24,9 +31,9 @@ export const test = base.extend<{
 
     await use(createArticlePage);
   },
-  viewArticlePage: async ({ page }, use) => {
-    const viewArticlePage = new ViewArticlePage(page);
+  internalViewArticlePage: async ({ page }, use) => {
+    const internalViewArticlePage = new InternalViewArticlePage(page);
 
-    await use(viewArticlePage);
+    await use(internalViewArticlePage);
   },
 });
